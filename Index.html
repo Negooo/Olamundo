@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manual Supremo OSINT - Do Zero ao Avançado</title>
+    <style>
+        :root {
+            --neon-green: #00ff41;
+            --dark-bg: #0a0a0a;
+            --terminal-gray: #1a1a1a;
+            --text-white: #e0e0e0;
+            --accent-blue: #00d4ff;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-white);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+        header {
+            background-color: var(--terminal-gray);
+            border-bottom: 2px solid var(--neon-green);
+            padding: 2rem;
+            text-align: center;
+        }
+        h1 { color: var(--neon-green); text-transform: uppercase; letter-spacing: 2px; margin: 0; }
+        .container { max-width: 1000px; margin: 2rem auto; padding: 0 1rem; }
+        
+        .module {
+            background: var(--terminal-gray);
+            border: 1px solid #333;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+        .module:hover { border-color: var(--neon-green); }
+        .module-header {
+            background: #222;
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid #333;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .module-header h2 { color: var(--neon-green); margin: 0; font-size: 1.3rem; }
+        .content { padding: 1.5rem; }
+        
+        h3 { color: var(--accent-blue); border-bottom: 1px solid #444; padding-bottom: 5px; }
+        code {
+            background: #000;
+            color: #ff9d00;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Consolas', monospace;
+        }
+        pre {
+            background: #000;
+            padding: 1rem;
+            border-radius: 5px;
+            overflow-x: auto;
+            border: 1px solid #222;
+            color: #adadad;
+        }
+        ul { padding-left: 1.2rem; }
+        li { margin-bottom: 0.5rem; }
+        .tag {
+            font-size: 0.8rem;
+            background: var(--neon-green);
+            color: #000;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+        footer { text-align: center; padding: 2rem; color: #666; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Wiki OSINT: Full Course Edition</h1>
+    <p>Documentação Técnica para Investigação em Fontes Abertas</p>
+</header>
+
+<div class="container">
+
+    <section class="module">
+        <div class="module-header">
+            <h2>Módulo 1: Segurança Operacional (OpSec)</h2>
+            <span class="tag">FUNDAMENTAL</span>
+        </div>
+        <div class="content">
+            <h3>1.1 O Ambiente de Investigação</h3>
+            <p>Nunca use sua máquina pessoal. O isolamento evita vazamento de IP e infecção por malware.</p>
+            <ul>
+                <li><strong>Virtualização:</strong> Use VirtualBox ou VMware com Linux (Trace Labs ou Kali).</li>
+                <li><strong>VPN:</strong> Essencial para mascarar o IP de saída. Use protocolos OpenVPN ou WireGuard.</li>
+                <li><strong>Tor:</strong> Para acesso à Deep Web e anonimato em pesquisas sensíveis.</li>
+            </ul>
+            <h3>1.2 Personas (Sock Puppets)</h3>
+            <p>Identidades falsas para coleta em redes sociais:</p>
+            <ul>
+                <li>Use chips pré-pagos (burners) para verificação de SMS.</li>
+                <li>Evite fotos de IA com falhas; prefira fotos neutras ou avatares.</li>
+                <li>Gere histórico de navegação na conta antes de realizar buscas.</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="module">
+        <div class="module-header">
+            <h2>Módulo 2: Google Dorking Avançado</h2>
+            <span class="tag">COLETA</span>
+        </div>
+        <div class="content">
+            <h3>2.1 Operadores de Busca</h3>
+            <pre>
+site:gov.br "termo exato"       # Filtra por domínio e frase
+filetype:pdf OR filetype:xlsx   # Busca extensões específicas
+intitle:"index of"              # Encontra diretórios abertos
+inurl:admin                     # Busca painéis de gerenciamento
+-site:youtube.com               # Exclui resultados de um site</pre>
+            <h3>2.2 Exemplos Práticos</h3>
+            <ul>
+                <li><code>"confidencial" filetype:doc site:alvo.com</code> - Documentos vazados.</li>
+                <li><code>inurl:ipview.html</code> - Câmeras IP expostas.</li>
+                <li><code>"nome do alvo" filetype:pdf</code> - Menções em editais ou documentos.</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="module">
+        <div class="module-header">
+            <h2>Módulo 3: SOCMINT (Social Media)</h2>
+            <span class="tag">PESSOAS</span>
+        </div>
+        <div class="content">
+            <h3>3.1 Username Pivoting</h3>
+            <p>A técnica de encontrar o alvo pelo rastro do @username em múltiplas redes.</p>
+            <ul>
+                <li><strong>WhatsMyName.app:</strong> Verifica existência em +500 sites.</li>
+                <li><strong>Sherlock:</strong> Ferramenta de linha de comando para busca massiva.</li>
+            </ul>
+            <h3>3.2 Investigação de E-mail</h3>
+            <p>Descobrir quem é o dono sem enviar mensagem:</p>
+            <ul>
+                <li><strong>Epieos.com:</strong> Mostra se o e-mail tem conta no Google Maps (revelando reviews e fotos) e outras redes.</li>
+                <li><strong>Holehe:</strong> Script Python que checa vinculação em sites como Instagram e Twitter.</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="module">
+        <div class="module-header">
+            <h2>Módulo 4: GEOINT & Geolocalização</h2>
+            <span class="tag">IMAGEM</span>
+        </div>
+        <div class="content">
+            <h3>4.1 Análise Visual</h3>
+            <p>Identifique pontos de referência (landmarks), vegetação e infraestrutura urbana.</p>
+            <ul>
+                <li><strong>SunCalc.org:</strong> Determine a hora da foto pelo ângulo das sombras.</li>
+                <li><strong>PeakVisor:</strong> Identifique montanhas ao fundo de fotos.</li>
+                <li><strong>Google Earth Pro:</strong> Use o "Histórico de Imagens" para ver mudanças no terreno.</li>
+            </ul>
+            <h3>4.2 Busca por Infraestrutura de Rede</h3>
+            <p><strong>WiGLE.net:</strong> Se você souber o nome de um Wi-Fi (SSID) que aparece na foto, pode localizar a coordenada GPS exata de onde aquele roteador está.</p>
+        </div>
+    </section>
+
+    <section class="module">
+        <div class="module-header">
+            <h2>Módulo 5: Domínios e Infraestrutura</h2>
+            <span class="tag">TÉCNICO</span>
+        </div>
+        <div class="content">
+            <h3>5.1 Rastreamento de Sites</h3>
+            <ul>
+                <li><strong>WHOIS:</strong> Dados de registro (dono, e-mail, telefone).</li>
+                <li><strong>DNS Records:</strong> Registros MX (e-mail) e TXT revelam serviços vinculados.</li>
+                <li><strong>ViewDNS.info:</strong> Oferece ferramentas de "Reverse IP" para ver quem divide o servidor com o alvo.</li>
+            </ul>
+            <h3>5.2 IDs de Marketing</h3>
+            <p>Use o <strong>BuiltWith</strong> para encontrar códigos de Google Analytics. Se dois sites diferentes usam o mesmo ID (ex: UA-99999), eles pertencem à mesma pessoa/empresa.</p>
+        </div>
+    </section>
+
+    <section class="module">
+        <div class="module-header">
+            <h2>Módulo 6: Automação e Maltego</h2>
+            <span class="tag">ESCALA</span>
+        </div>
+        <div class="content">
+            <h3>6.1 Maltego e Grafos</h3>
+            <p>Transforme dados textuais em mapas visuais de conexão. Excelente para grandes investigações criminais.</p>
+            <h3>6.2 Web Scraping</h3>
+            <p>Uso de extensões como <strong>Web Scraper</strong> para extrair listas de seguidores, comentários ou dados de diretórios de forma automática.</p>
+            <h3>6.3 Python para OSINT</h3>
+            <pre>
+# Exemplo conceitual:
+import requests
+email = "alvo@email.com"
+r = requests.get(f"https://api.servico.com/check?email={email}")
+print(r.json()) # Retorna dados vinculados</pre>
+        </div>
+    </section>
+
+</div>
+
+<footer>
+    <p>Manual OSINT v1.0 - Estudo e Prática Ética</p>
+    <p><em>"Dados são o novo petróleo, mas a inteligência é a refinaria."</em></p>
+</footer>
+
+</body>
+</html>
